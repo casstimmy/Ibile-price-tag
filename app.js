@@ -9,7 +9,7 @@ const fileName = document.getElementById("file-name");
 const sheetName = document.getElementById("sheet-name");
 const nameColumnSelect = document.getElementById("name-column");
 const priceColumnSelect = document.getElementById("price-column");
-const skuColumnSelect = document.getElementById("sku-column");
+const barcodeColumnSelect = document.getElementById("barcode-column");
 const copiesColumnSelect = document.getElementById("copies-column");
 const currencySymbolInput = document.getElementById("currency-symbol");
 const tagSizeSelect = document.getElementById("tag-size");
@@ -18,12 +18,12 @@ const printButton = document.getElementById("print-button");
 const message = document.getElementById("message");
 const previewSummary = document.getElementById("preview-summary");
 const tagPreview = document.getElementById("tag-preview");
-const columnSelects = [nameColumnSelect, priceColumnSelect, skuColumnSelect, copiesColumnSelect];
+const columnSelects = [nameColumnSelect, priceColumnSelect, barcodeColumnSelect, copiesColumnSelect];
 
 const detectionHints = {
   name: ["product name", "product", "name", "item", "description"],
   price: ["price", "amount", "selling price", "unit price", "cost"],
-  sku: ["sku", "code", "barcode", "item code", "product code"],
+  barcode: ["barcode", "bar code", "product barcode", "item barcode", "code", "sku"],
   copies: ["copies", "copy", "qty", "quantity", "labels", "tags"]
 };
 
@@ -64,7 +64,7 @@ function resetColumnSelect(select, placeholder, includeBlank = false) {
 function resetColumnSelectors() {
   resetColumnSelect(nameColumnSelect, "Load a file first");
   resetColumnSelect(priceColumnSelect, "Load a file first");
-  resetColumnSelect(skuColumnSelect, "Optional", true);
+  resetColumnSelect(barcodeColumnSelect, "Optional", true);
   resetColumnSelect(copiesColumnSelect, "Optional", true);
 }
 
@@ -86,7 +86,7 @@ function populateColumnSelect(select, headers, preferredKey, includeBlank = fals
     select.add(new Option(header, header));
   });
 
-  const detected = detectHeader(headers, preferredKey);
+  const detected = detectHeader(headers, preferredKey, !includeBlank);
   if (detected) {
     select.value = detected;
   } else if (includeBlank) {
@@ -96,7 +96,7 @@ function populateColumnSelect(select, headers, preferredKey, includeBlank = fals
   select.disabled = false;
 }
 
-function detectHeader(headers, type) {
+function detectHeader(headers, type, fallbackToFirst = true) {
   const hints = detectionHints[type] ?? [];
 
   for (const hint of hints) {
@@ -113,7 +113,7 @@ function detectHeader(headers, type) {
     }
   }
 
-  return headers[0] ?? "";
+  return fallbackToFirst ? headers[0] ?? "" : "";
 }
 
 function setMessage(text, isError = false) {
@@ -137,10 +137,10 @@ function formatPrice(value, currencySymbol) {
   return `${currencySymbol}${String(value).trim()}`;
 }
 
-function buildBarcodeValue(name, sku, rowIndex) {
-  const skuValue = String(sku ?? "").trim().replace(/\s+/g, "").toUpperCase();
-  if (skuValue) {
-    return skuValue.slice(0, 24);
+function buildBarcodeValue(name, barcode, rowIndex) {
+  const barcodeSource = String(barcode ?? "").trim().replace(/\s+/g, "");
+  if (barcodeSource) {
+    return barcodeSource.slice(0, 24);
   }
 
   const normalizedName = String(name ?? "")
@@ -212,10 +212,6 @@ function renderTags(tags, tagSize) {
         <p class="tag-title">${escapeHtml(tag.name)}</p>
         <div class="tag-price">${escapeHtml(tag.price)}</div>
       </div>
-      <div class="tag-footer">
-        <span class="tag-sku">${escapeHtml(tag.codeLabel)}</span>
-        <span class="tag-index">${index + 1}/${tags.length}</span>
-      </div>
       <div class="tag-barcode-wrap">
         <svg class="tag-barcode" data-barcode="${escapeHtml(tag.barcodeValue)}"></svg>
         <span class="barcode-value">${escapeHtml(tag.barcodeValue)}</span>
@@ -247,7 +243,7 @@ function buildTags() {
 
   const nameKey = nameColumnSelect.value;
   const priceKey = priceColumnSelect.value;
-  const skuKey = skuColumnSelect.value;
+  const barcodeKey = barcodeColumnSelect.value;
   const copiesKey = copiesColumnSelect.value;
   const currencySymbol = currencySymbolInput.value.trim() || "₦";
   const tagSize = tagSizeSelect.value;
@@ -270,12 +266,11 @@ function buildTags() {
     const copiesSource = copiesKey ? Number(row[copiesKey]) : 1;
     const copies = Number.isFinite(copiesSource) && copiesSource > 0 ? Math.floor(copiesSource) : 1;
     const price = formatPrice(priceValue, currencySymbol);
-    const sku = skuKey ? String(row[skuKey] ?? "").trim() : "";
-    const barcodeValue = buildBarcodeValue(name, sku, rowIndex);
-    const codeLabel = sku || barcodeValue;
+    const barcodeSource = barcodeKey ? String(row[barcodeKey] ?? "").trim() : "";
+    const barcodeValue = buildBarcodeValue(name, barcodeSource, rowIndex);
 
     for (let index = 0; index < copies; index += 1) {
-      tags.push({ name, price, barcodeValue, codeLabel });
+      tags.push({ name, price, barcodeValue });
     }
   });
 
@@ -317,7 +312,7 @@ function handleWorkbook(file, sheet) {
 
   populateColumnSelect(nameColumnSelect, headers, "name");
   populateColumnSelect(priceColumnSelect, headers, "price");
-  populateColumnSelect(skuColumnSelect, headers, "sku", true);
+  populateColumnSelect(barcodeColumnSelect, headers, "barcode", true);
   populateColumnSelect(copiesColumnSelect, headers, "copies", true);
 
   setGenerateAvailability(true);
@@ -366,7 +361,9 @@ printButton.addEventListener("click", () => {
     return;
   }
 
-  window.print();
+  window.requestAnimationFrame(() => {
+    window.print();
+  });
 });
 
 resetColumnSelectors();

@@ -438,44 +438,24 @@ button:disabled {
   color: var(--brand-umber);
 }
 
-.tag-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.tag-sku {
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  padding: 0 9px;
-  font-family: "IBM Plex Mono", monospace;
-  font-size: 0.74rem;
-  color: var(--brand-umber);
-  background: rgba(103, 184, 173, 0.14);
-}
-
-.tag-index {
-  font-size: 0.72rem;
-  color: rgba(78, 42, 33, 0.64);
-}
-
 .tag-barcode-wrap {
   display: grid;
   gap: 5px;
   padding-top: 10px;
+  justify-items: center;
+  text-align: center;
   border-top: 1px dashed rgba(78, 42, 33, 0.16);
 }
 
 .tag-barcode {
   display: block;
-  width: 100%;
+  width: min(100%, 176px);
   height: 38px;
 }
 
 .barcode-value,
 .barcode-fallback-text {
+  display: block;
   font-family: "IBM Plex Mono", monospace;
   font-size: 0.66rem;
   letter-spacing: 0.14em;
