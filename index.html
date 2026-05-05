@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibile Mart Price Tag Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero-panel">
+      <div class="brand-lockup">
+        <img class="brand-mark" src="./assets/ibile-mark.svg" alt="" />
+        <div class="brand-copy">
+          <strong>Ibile mart</strong>
+          <span>Price tag studio</span>
+        </div>
+      </div>
+
+      <p class="eyebrow">Retail print workflow</p>
+      <h1>Build branded price tags from Excel.</h1>
+      <p class="intro">
+        Upload an Excel sheet, confirm the columns, and generate a sharper print-ready grid of product tags with subtle Ibile branding.
+      </p>
+
+      <div class="upload-card">
+        <label class="upload-zone" for="excel-file">
+          <span class="upload-title">Choose an Excel file</span>
+          <span class="upload-copy">Supports .xlsx files.</span>
+          <input id="excel-file" type="file" accept=".xlsx" />
+        </label>
+
+        <div class="status-row">
+          <span id="file-name">No file selected</span>
+          <span id="sheet-name">No sheet loaded</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-panel">
+      <div class="panel-heading">
+        <h2>Tag setup</h2>
+        <p>Match your columns and adjust the print style before generating tags.</p>
+      </div>
+
+      <div class="controls-grid">
+        <label>
+          Product name column
+          <select id="name-column"></select>
+        </label>
+
+        <label>
+          Price column
+          <select id="price-column"></select>
+        </label>
+
+        <label>
+          SKU or code column
+          <select id="sku-column"></select>
+        </label>
+
+        <label>
+          Copies column
+          <select id="copies-column"></select>
+        </label>
+
+        <label>
+          Currency symbol
+          <input id="currency-symbol" type="text" value="₦" maxlength="4" />
+        </label>
+
+        <label>
+          Tag size
+          <select id="tag-size">
+            <option value="compact">Compact</option>
+            <option value="standard" selected>Standard</option>
+            <option value="wide">Wide</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions-row">
+        <button id="generate-button" type="button">Generate tags</button>
+        <button id="print-button" type="button" disabled>Print tags</button>
+      </div>
+
+      <p id="message" class="message">Upload a file to begin.</p>
+    </section>
+
+    <section class="preview-panel">
+      <div class="panel-heading">
+        <h2>Preview</h2>
+        <p id="preview-summary">No tags generated yet.</p>
+      </div>
+
+      <div id="tag-preview" class="tag-preview empty">
+        <div class="empty-state">
+          <span>Price tags will appear here after you generate them.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./node_modules/read-excel-file/bundle/read-excel-file.min.js"></script>
+  <script src="./node_modules/jsbarcode/dist/JsBarcode.all.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

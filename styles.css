@@ -1,0 +1,574 @@
+:root {
+  --bg: #f7efe2;
+  --paper: #fff9f1;
+  --panel: rgba(255, 249, 241, 0.88);
+  --ink: #4e2a21;
+  --muted: #7a5d52;
+  --brand-red: #ec2628;
+  --brand-yellow: #f8e710;
+  --brand-teal: #67b8ad;
+  --brand-cocoa: #c67859;
+  --brand-umber: #7f4332;
+  --line: rgba(78, 42, 33, 0.14);
+  --shadow: 0 22px 44px rgba(91, 55, 41, 0.12);
+  --tag-width: 68mm;
+  --tag-height: 42mm;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 18%, rgba(248, 231, 16, 0.18), transparent 20%),
+    radial-gradient(circle at 11% 70%, rgba(236, 38, 40, 0.1), transparent 18%),
+    radial-gradient(circle at 82% 20%, rgba(103, 184, 173, 0.12), transparent 18%),
+    linear-gradient(145deg, #fbf3e6 0%, #f5e7d9 54%, #f6efe2 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: clamp(180px, 24vw, 340px);
+  aspect-ratio: 1;
+  background: url("./assets/ibile-mark.svg") no-repeat center/contain;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.07;
+}
+
+body::before {
+  top: 4%;
+  left: 1%;
+}
+
+body::after {
+  right: 2%;
+  bottom: 10%;
+  opacity: 0.05;
+  transform: rotate(17deg);
+}
+
+.app-shell {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, calc(100% - 32px));
+  margin: 28px auto 44px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: 1.08fr 0.92fr;
+  grid-template-areas:
+    "hero controls"
+    "preview preview";
+}
+
+.hero-panel,
+.controls-panel,
+.preview-panel {
+  position: relative;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid rgba(78, 42, 33, 0.09);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.hero-panel::before,
+.controls-panel::before,
+.preview-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-red) 0%, var(--brand-yellow) 46%, var(--brand-teal) 100%);
+}
+
+.hero-panel::after,
+.preview-panel::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  bottom: -26px;
+  width: 220px;
+  aspect-ratio: 1;
+  background: url("./assets/ibile-mark.svg") no-repeat center/contain;
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.hero-panel {
+  grid-area: hero;
+  padding: 30px;
+}
+
+.controls-panel {
+  grid-area: controls;
+  padding: 26px;
+  background:
+    linear-gradient(180deg, rgba(255, 249, 241, 0.92), rgba(252, 243, 235, 0.82)),
+    repeating-linear-gradient(135deg, rgba(103, 184, 173, 0.04) 0 12px, transparent 12px 24px);
+}
+
+.preview-panel {
+  grid-area: preview;
+  padding: 26px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 8px 14px 8px 8px;
+  border: 1px solid rgba(78, 42, 33, 0.08);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.82), rgba(255, 247, 229, 0.9));
+}
+
+.brand-mark {
+  width: 48px;
+  height: 48px;
+}
+
+.brand-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.brand-copy strong {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brand-umber);
+}
+
+.brand-copy span {
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(78, 42, 33, 0.58);
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--brand-umber);
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  max-width: 11ch;
+  font-size: clamp(2.6rem, 5vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.intro,
+.panel-heading p,
+.upload-copy,
+.message,
+.status-row,
+.empty-state {
+  color: var(--muted);
+}
+
+.intro {
+  max-width: 56ch;
+  margin: 18px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.72;
+}
+
+.upload-card {
+  margin-top: 28px;
+  display: grid;
+  gap: 14px;
+}
+
+.upload-zone {
+  display: grid;
+  gap: 8px;
+  padding: 22px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(127, 67, 50, 0.3);
+  background:
+    linear-gradient(135deg, rgba(248, 231, 16, 0.08), rgba(255, 255, 255, 0.88) 40%, rgba(103, 184, 173, 0.08));
+  cursor: pointer;
+}
+
+.upload-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.upload-zone input {
+  margin-top: 8px;
+}
+
+.status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.92rem;
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.panel-heading p {
+  margin: 0;
+  max-width: 48ch;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+label {
+  display: grid;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+select,
+input,
+button {
+  font: inherit;
+}
+
+select,
+input[type="text"] {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(78, 42, 33, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+}
+
+select:focus,
+input[type="text"]:focus {
+  outline: 2px solid rgba(103, 184, 173, 0.28);
+  border-color: rgba(103, 184, 173, 0.72);
+}
+
+.actions-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+button {
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 160ms ease, opacity 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+#generate-button {
+  background: linear-gradient(90deg, var(--brand-red) 0%, var(--brand-cocoa) 52%, var(--brand-teal) 100%);
+  color: white;
+}
+
+#print-button {
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  border-color: rgba(78, 42, 33, 0.12);
+}
+
+button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.message {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+}
+
+.tag-preview {
+  min-height: 220px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 248, 239, 0.72)),
+    linear-gradient(135deg, rgba(248, 231, 16, 0.04), rgba(103, 184, 173, 0.04));
+}
+
+.tag-preview.empty {
+  display: grid;
+  place-items: center;
+}
+
+.empty-state {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.tag-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+  gap: 14px;
+}
+
+.price-tag {
+  position: relative;
+  display: grid;
+  align-content: space-between;
+  gap: 10px;
+  min-height: 196px;
+  padding: 16px 16px 14px;
+  border-radius: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 249, 241, 0.98), rgba(248, 238, 227, 0.98)),
+    url("./assets/ibile-mark.svg") no-repeat right -14px bottom -18px / 92px auto;
+  border: 1px solid rgba(78, 42, 33, 0.16);
+  box-shadow: 0 10px 20px rgba(78, 42, 33, 0.08);
+  overflow: hidden;
+}
+
+.price-tag::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, var(--brand-red) 0%, var(--brand-yellow) 47%, var(--brand-teal) 100%);
+}
+
+.price-tag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), transparent 55%);
+  pointer-events: none;
+}
+
+.tag-header,
+.tag-footer,
+.tag-barcode-wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.tag-header {
+  display: grid;
+  gap: 10px;
+}
+
+.tag-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(78, 42, 33, 0.72);
+}
+
+.tag-brand-mark {
+  width: 18px;
+  height: 18px;
+  background: url("./assets/ibile-mark.svg") no-repeat center/contain;
+}
+
+.tag-title {
+  margin: 0;
+  max-width: 14ch;
+  font-size: 1.12rem;
+  line-height: 1.18;
+}
+
+.tag-price {
+  font-size: clamp(1.88rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--brand-umber);
+}
+
+.tag-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tag-sku {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 9px;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--brand-umber);
+  background: rgba(103, 184, 173, 0.14);
+}
+
+.tag-index {
+  font-size: 0.72rem;
+  color: rgba(78, 42, 33, 0.64);
+}
+
+.tag-barcode-wrap {
+  display: grid;
+  gap: 5px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(78, 42, 33, 0.16);
+}
+
+.tag-barcode {
+  display: block;
+  width: 100%;
+  height: 38px;
+}
+
+.barcode-value,
+.barcode-fallback-text {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(78, 42, 33, 0.68);
+}
+
+.size-compact {
+  --tag-width: 58mm;
+  --tag-height: 35mm;
+}
+
+.size-standard {
+  --tag-width: 68mm;
+  --tag-height: 42mm;
+}
+
+.size-wide {
+  --tag-width: 90mm;
+  --tag-height: 42mm;
+}
+
+@media (max-width: 900px) {
+  body::after {
+    display: none;
+  }
+
+  .app-shell {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "hero"
+      "controls"
+      "preview";
+  }
+
+  .controls-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-heading {
+    display: grid;
+    gap: 8px;
+  }
+
+  .actions-row {
+    flex-direction: column;
+  }
+}
+
+@media print {
+  body {
+    background: white;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  body::before,
+  body::after {
+    display: none;
+  }
+
+  .hero-panel,
+  .controls-panel,
+  .message,
+  .panel-heading p {
+    display: none !important;
+  }
+
+  .app-shell {
+    width: 100%;
+    margin: 0;
+    display: block;
+  }
+
+  .preview-panel {
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .preview-panel::before,
+  .preview-panel::after {
+    display: none;
+  }
+
+  .panel-heading {
+    margin: 0 0 8mm;
+  }
+
+  .tag-preview {
+    border: 0;
+    padding: 0;
+    background: white;
+  }
+
+  .tag-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--tag-width), 1fr));
+    gap: 3mm;
+  }
+
+  .price-tag {
+    width: var(--tag-width);
+    min-height: var(--tag-height);
+    border-radius: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "ibile-price-tag-maker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini browser app that converts an Excel sheet into printable product price tags.",
+  "scripts": {
+    "start": "start index.html"
+  },
+  "dependencies": {
+    "jsbarcode": "^3.12.1",
+    "read-excel-file": "^9.0.9"
+  }
+}
